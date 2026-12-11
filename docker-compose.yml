@@ -4,9 +4,11 @@
 # Services attach to the existing external Docker network
 # `webservices_custom_jonas` (managed outside this project).
 #
-#   MTGReferino-frontend : Next.js app,  host port 3000
-#   MTGReferino-backend  : Go API,        host port 8080
-#   MTGReferino-mcp      : MCP stub,      internal only (no host port)
+#   MTGReferino-frontend : Next.js app,  container port 3000
+#   MTGReferino-backend  : Go API,        container port 8080
+#   MTGReferino-mcp      : MCP stub,      container port 8090 (internal only)
+# No host ports are published; NPM reaches services by container name
+# on the shared webservices_custom_jonas network.
 # ---------------------------------------------------------------
 
 services:
@@ -16,8 +18,8 @@ services:
       dockerfile: Dockerfile
     image: mtgreferino-frontend
     container_name: MTGReferino-frontend
-    ports:
-      - "3000:3000"
+    # No host port published — NPM reaches this via container name on
+    # webservices_custom_jonas (MTGReferino-frontend:3000).
     networks:
       - webservices_custom_jonas
     restart: unless-stopped
@@ -28,8 +30,9 @@ services:
       dockerfile: Dockerfile
     image: mtgreferino-backend
     container_name: MTGReferino-backend
-    ports:
-      - "8080:8080"
+    # No host port published — NPM reaches this via container name on
+    # webservices_custom_jonas (MTGReferino-backend:8080). Keeps port 8080
+    # free for your other container.
     networks:
       - webservices_custom_jonas
     restart: unless-stopped
