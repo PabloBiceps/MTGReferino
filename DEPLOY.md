@@ -13,6 +13,7 @@ in Portainer.
 | External Docker network | `webservices_custom_jonas` |
 | Container names | `MTGReferino-frontend`, `MTGReferino-backend`, `MTGReferino-mcp` |
 | Container ports | frontend `3000`, backend `8080`, mcp `8090` (internal only) |
+| Host ports | None published — NPM reaches services by container name on `webservices_custom_jonas` |
 | Public domains | `MTGReferino.duckdns.org` → frontend<br>`api.MTGReferino.duckdns.org` → backend |
 | SSL | Let's Encrypt via NPM (DuckDNS DNS challenge) |
 
@@ -108,8 +109,8 @@ Make sure the NPM container is attached to this network (Portainer → Container
 ```bash
 docker compose ps            # if using the CLI on the server
 # or Portainer → Stacks → MTGReferino → check all 3 containers are "Up"
-curl http://localhost:3000   # frontend (from the server itself)
-curl http://localhost:8080/api/ping -X POST   # backend
+curl http://MTGReferino-frontend:3000   # frontend (from the server, via Docker DNS)
+curl http://MTGReferino-backend:8080/api/ping -X POST   # backend
 ```
 
 ### ⚠️ Image tags must be lowercase
@@ -128,7 +129,7 @@ Log into NPM (the Portainer-deployed NPM instance, usually on port 81 or its own
 |-------|-------|
 | Domain names | `MTGReferino.duckdns.org` |
 | Scheme | `http` |
-| Host | `MTGReferino-frontend` (container name, resolvable on `webservices_custom_jonas`) |
+| Host | `MTGReferino-frontend` |
 | Port | `3000` |
 | Websockets Support | off (not needed yet) |
 | Block Common Exploits | on |
@@ -143,11 +144,11 @@ Log into NPM (the Portainer-deployed NPM instance, usually on port 81 or its own
 | Websockets Support | off |
 | Block Common Exploits | on |
 
-> Why container names instead of `localhost`/`127.0.0.1`? Both NPM and the
-> MTGReferino containers live on `webservices_custom_jonas`, so container
-> names resolve via Docker's embedded DNS. Using published host ports
-> (`3000`/`8080`) also works if NPM is on the host network, but container
-> names are the more robust choice.
+> Why no host ports? NPM and the MTGReferino containers all live on
+> `webservices_custom_jonas`, so NPM reaches them by container name
+> (`MTGReferino-frontend:3000`, `MTGReferino-backend:8080`) via Docker's
+> embedded DNS. No host ports need to be published, which avoids conflicts
+> with other containers (e.g. your existing container on port 8080).
 
 ---
 
