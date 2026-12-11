@@ -12,7 +12,7 @@
 services:
   MTGReferino-frontend:
     build:
-      context: /home/jonas/projects/webdev/MTGReferino/frontend
+      context: ./frontend
       dockerfile: Dockerfile
     image: mtgreferino-frontend
     container_name: MTGReferino-frontend
@@ -24,7 +24,7 @@ services:
 
   MTGReferino-backend:
     build:
-      context: /home/jonas/projects/webdev/MTGReferino/backend
+      context: ./backend
       dockerfile: Dockerfile
     image: mtgreferino-backend
     container_name: MTGReferino-backend
@@ -36,7 +36,7 @@ services:
 
   MTGReferino-mcp:
     build:
-      context: /home/jonas/projects/webdev/MTGReferino/mcp-server
+      context: ./mcp-server
       dockerfile: Dockerfile
     image: mtgreferino-mcp
     container_name: MTGReferino-mcp
