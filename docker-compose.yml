@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# MTGReferino — Docker Compose
+#
+# Services attach to the existing external Docker network
+# `webservices_custom_jonas` (managed outside this project).
+#
+#   MTGReferino-frontend : Next.js app,  host port 3000
+#   MTGReferino-backend  : Go API,        host port 8080
+#   MTGReferino-mcp      : MCP stub,      internal only (no host port)
+# ---------------------------------------------------------------
+
+services:
+  MTGReferino-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: MTGReferino-frontend
+    ports:
+      - "3000:3000"
+    networks:
+      - webservices_custom_jonas
+    restart: unless-stopped
+
+  MTGReferino-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: MTGReferino-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - webservices_custom_jonas
+    restart: unless-stopped
+
+  MTGReferino-mcp:
+    build:
+      context: ./mcp-server
+      dockerfile: Dockerfile
+    container_name: MTGReferino-mcp
+    networks:
+      - webservices_custom_jonas
+    restart: unless-stopped
+
+networks:
+  webservices_custom_jonas:
+    external: true
