@@ -12,7 +12,7 @@
 services:
   MTGReferino-frontend:
     build:
-      context: ./frontend
+      context: /home/jonas/projects/webdev/MTGReferino/frontend
       dockerfile: Dockerfile
     container_name: MTGReferino-frontend
     ports:
@@ -23,7 +23,7 @@ services:
 
   MTGReferino-backend:
     build:
-      context: ./backend
+      context: /home/jonas/projects/webdev/MTGReferino/backend
       dockerfile: Dockerfile
     container_name: MTGReferino-backend
     ports:
@@ -34,7 +34,7 @@ services:
 
   MTGReferino-mcp:
     build:
-      context: ./mcp-server
+      context: /home/jonas/projects/webdev/MTGReferino/mcp-server
       dockerfile: Dockerfile
     container_name: MTGReferino-mcp
     networks:
