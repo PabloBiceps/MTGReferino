@@ -112,6 +112,9 @@ curl http://localhost:3000   # frontend (from the server itself)
 curl http://localhost:8080/api/ping -X POST   # backend
 ```
 
+### ⚠️ Image tags must be lowercase
+Each service has an explicit `image:` name (`mtgreferino-frontend`, `mtgreferino-backend`, `mtgreferino-mcp`). Do not change these to mixed case — Docker image repository names must be all lowercase. The `container_name` fields can stay mixed case; only the `image` tags are restricted.
+
 ---
 
 ## Step 4 — Add two Proxy Hosts in Nginx Proxy Manager
